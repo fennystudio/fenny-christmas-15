@@ -170,12 +170,12 @@ test('抽獎區三個平台各一顆按鈕，不寫名額與參加步驟', () =>
   assert.match(text, /聖誕抽獎最終章 🎁/);
   assert.match(text, /抽「最想做的 DIY 材料包」/);
   assert.match(text, /12\/16（三）21:00 開獎/);
-  assert.match(text, /IG、FB、Threads 都可以參加，三邊都參加，中獎機會更多！/);
+  assert.match(draw, /IG、FB、Threads 都可以參加，<br>留言越多，中獎機會越高！/);
   assert.deepEqual([...draw.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(m => m[1]), ['IG', 'FB', 'Threads']);
   const hosts = { draw_ig: 'www.instagram.com', draw_fb: 'www.facebook.com', draw_threads: 'www.threads.com' };
   for (const [pos, host] of Object.entries(hosts)) {
     assert.equal(byPos(pos).length, 1);
     assert.equal(new URL(byPos(pos)[0].url).hostname, host);
   }
-  assert.doesNotMatch(html, /\d+ ?位|個讚|留言越多|機率|到抽獎貼文|標記一位/);
+  assert.doesNotMatch(html, /\d+ ?位|個讚|三邊都參加|機率|到抽獎貼文|標記一位/);
 });
