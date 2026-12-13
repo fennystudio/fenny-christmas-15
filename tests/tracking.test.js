@@ -37,7 +37,7 @@ function run(search = '', hostname = 'fennystudio.github.io') {
 test('every outbound link has a unique stable ID and a manifest entry', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map(x => x[0]);
-  assert.equal(anchors.length, 115);
+  assert.equal(anchors.length, 114);
   assert.equal(manifest.buttons.length, anchors.length);
   assert.equal(new Set(manifest.buttons.map(b => b.id)).size, anchors.length);
   for (const b of manifest.buttons) {
@@ -49,7 +49,7 @@ test('every outbound link has a unique stable ID and a manifest entry', () => {
   assert.match(html, /<script defer src="analytics\.js\?v=20261214"><\/script>/);
 });
 
-test('all 115 real click handlers send distinct events without blocking links', () => {
+test('all 114 real click handlers send distinct events without blocking links', () => {
   const state = run();
   assert.match(state.loaded, /gtag\/js\?id=G-FEYLE5FWZZ$/);
   assert.ok(state.events().includes('xmas15_view'));
@@ -58,7 +58,7 @@ test('all 115 real click handlers send distinct events without blocking links', 
       preventDefault: () => assert.fail('navigation blocked') });
     assert.ok(state.events().includes('xmas15_click_' + link.dataset.trackId));
   }
-  assert.equal(state.events().filter(n => n.startsWith('xmas15_click_')).length, 115);
+  assert.equal(state.events().filter(n => n.startsWith('xmas15_click_')).length, 114);
 });
 
 test('QA visits and clicks never enter the production event namespace', () => {
@@ -163,7 +163,7 @@ test('開獎時間前後自動切換抽獎區，其餘內容不受影響', () =>
   assert.equal(at('2026-12-16T20:59:59+08:00'), false);
   assert.equal(at('2026-12-16T21:00:00+08:00'), true);
   assert.equal(at('2026-12-16T13:00:00Z'), true);
-  assert.match(html, /<p class="after-draw">已開獎/);
+  assert.match(html, /<p class="draw-inner after-draw">已開獎，謝謝大家參加～<\/p>/);
 });
 
 test('小圖、教學卡片、上下兩份材料包清單的順序一致', () => {
@@ -191,4 +191,16 @@ test('抽獎區三個平台各一顆按鈕，不寫名額與參加步驟', () =>
     assert.equal(new URL(byPos(pos)[0].url).hostname, host);
   }
   assert.doesNotMatch(html, /\d+ ?位|個讚|三邊都參加|機率|到抽獎貼文|標記一位/);
+});
+
+test('抽獎區在主視覺裡，排在標題之後、15 張小圖之前，沒有重複的標籤', () => {
+  const hero = html.match(/<section class="hero">[\s\S]*?<\/nav>\s*<\/section>/)[0];
+  const at = s => { const i = hero.indexOf(s); assert.notEqual(i, -1, s); return i; };
+  assert.ok(at('<h1>') < at('class="sub"'));
+  assert.ok(at('class="sub"') < at('id="draw"'));
+  assert.ok(at('btn-join') < at('class="mosaic"'));
+  assert.match(hero, /<div class="tag">FENNY STUDIO 🎄 2026 聖誕<\/div>/);
+  assert.equal(byPos('hero_draw').length, 0);
+  assert.equal((hero.match(/聖誕抽獎最終章/g) || []).length, 1);
+  for (const b of byPos('hero_grid')) assert.ok(html.includes(`id="${b.url.slice(1)}"`), b.url);
 });
