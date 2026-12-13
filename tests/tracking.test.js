@@ -37,7 +37,7 @@ function run(search = '', hostname = 'fennystudio.github.io') {
 test('every outbound link has a unique stable ID and a manifest entry', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map(x => x[0]);
-  assert.equal(anchors.length, 113);
+  assert.equal(anchors.length, 115);
   assert.equal(manifest.buttons.length, anchors.length);
   assert.equal(new Set(manifest.buttons.map(b => b.id)).size, anchors.length);
   for (const b of manifest.buttons) {
@@ -49,7 +49,7 @@ test('every outbound link has a unique stable ID and a manifest entry', () => {
   assert.match(html, /<script defer src="analytics\.js\?v=20261214"><\/script>/);
 });
 
-test('all 113 real click handlers send distinct events without blocking links', () => {
+test('all 115 real click handlers send distinct events without blocking links', () => {
   const state = run();
   assert.match(state.loaded, /gtag\/js\?id=G-FEYLE5FWZZ$/);
   assert.ok(state.events().includes('xmas15_view'));
@@ -58,7 +58,7 @@ test('all 113 real click handlers send distinct events without blocking links', 
       preventDefault: () => assert.fail('navigation blocked') });
     assert.ok(state.events().includes('xmas15_click_' + link.dataset.trackId));
   }
-  assert.equal(state.events().filter(n => n.startsWith('xmas15_click_')).length, 113);
+  assert.equal(state.events().filter(n => n.startsWith('xmas15_click_')).length, 115);
 });
 
 test('QA visits and clicks never enter the production event namespace', () => {
@@ -104,32 +104,45 @@ test('本機預覽與其他網域完全不送追蹤數據', () => {
   }
 });
 
-test('15 張卡片順序正確，照片與主按鈕都連同一支 IG Reels，且 15 支不重複', () => {
+test('15 款順序正確、藍莓寶寶排最後，照片與主按鈕都連同一支 IG Reels 且不重複', () => {
   const names = [...html.matchAll(/<h3>([^<]+)<\/h3>\s*<p>/g)].map(x => x[1]);
-  assert.deepEqual(names, ORDER);
+  assert.deepEqual(names, [...ORDER, '藍莓寶寶']);
   const videos = manifest.buttons.filter(b => b.position.startsWith('card_video_'));
-  assert.equal(videos.length, 15);
-  assert.equal(new Set(videos.map(b => b.url)).size, 15);
+  assert.equal(videos.length, 16);
+  assert.equal(new Set(videos.map(b => b.url)).size, 16);
   const evidence = JSON.parse(fs.readFileSync(path.join(root, 'tests/reels.json'), 'utf8'));
+  assert.equal(evidence.length, 16);
   videos.forEach((b, i) => {
     assert.match(b.url, /^https:\/\/www\.instagram\.com\/reel\/[\w-]{11}\/$/);
     assert.equal(byPos(b.position.replace('video', 'photo'))[0].url, b.url);
-    assert.equal(evidence[i].name, ORDER[i]);
+    assert.equal(evidence[i].name, names[i]);
     assert.equal(evidence[i].permalink, b.url);
     assert.equal(evidence[i].media_product_type, 'REELS');
   });
 });
 
-test('只有 6 款有看圖解教學，各自連到自己的教學頁；15 款都有材料包', () => {
+test('只有 6 款有看圖解教學，各自連到自己的教學頁；每張卡片都有材料包', () => {
   const guides = manifest.buttons.filter(b => b.position.startsWith('card_guide_'));
   assert.deepEqual(guides.map(b => b.position.slice(11)).sort(), Object.keys(GUIDES).sort());
   for (const b of guides) {
     assert.equal(b.url, `https://fennystudio.github.io/fenny-${GUIDES[b.position.slice(11)]}-tutorial/`);
   }
   const kits = manifest.buttons.filter(b => b.position.startsWith('card_kit_'));
-  assert.equal(kits.length, 15);
-  assert.equal(new Set(kits.map(b => b.url)).size, 15);
+  assert.equal(kits.length, 16);
+  assert.equal(new Set(kits.map(b => b.url)).size, 16);
   for (const b of kits) assert.match(b.url, /^https:\/\/flowers\.fenny-studio\.com\/product\//);
+});
+
+test('藍莓寶寶是加碼款：只出現在卡片區，標明不適用優惠碼，頁面仍寫 15 款', () => {
+  const card = html.match(/<article class="card" id="t-blueberry">[\s\S]*?<\/article>/)[0];
+  assert.match(card, /<li>加碼款<\/li>/);
+  assert.doesNotMatch(card, /看圖解教學/);
+  const mine = manifest.buttons.filter(b => /藍莓|blueberry/.test(b.label + b.position + b.url));
+  assert.deepEqual(mine.map(b => b.position), ['card_photo_blueberry', 'card_video_blueberry', 'card_kit_blueberry']);
+  assert.equal(byPos('hero_grid').length, 15);
+  assert.match(html.match(/<div class="coupon">[\s\S]*?<\/button>/)[0], /藍莓寶寶」不適用/);
+  assert.match(html, /<h1>15 款<br>聖誕手作教學<\/h1>/);
+  assert.doesNotMatch(html, /16 款|挑一款開始做/);
 });
 
 test('冰雪童話聖誕樹與糖果千層聖誕樹一律寫全名', () => {
@@ -156,12 +169,12 @@ test('開獎時間前後自動切換抽獎區，其餘內容不受影響', () =>
 test('小圖、教學卡片、上下兩份材料包清單的順序一致', () => {
   const kits = manifest.buttons.filter(b => b.position.startsWith('card_kit_')).map(b => b.url);
   const grid = byPos('hero_grid').map(b => b.url.replace('#t-', ''));
-  assert.deepEqual(grid, manifest.buttons.filter(b => b.position.startsWith('card_video_')).map(b => b.position.slice(11)));
+  assert.deepEqual(grid, manifest.buttons.filter(b => b.position.startsWith('card_video_')).map(b => b.position.slice(11)).slice(0, 15));
   const top = byPos('top_series').map(b => b.url).filter(u => u.includes('/product/'));
   const bottom = byPos('bottom_series').map(b => b.url);
   assert.equal(top.length, 17);
   assert.deepEqual(top, bottom);
-  assert.deepEqual(top.slice(0, 15), kits);
+  assert.deepEqual(top.slice(0, 15), kits.slice(0, 15));
 });
 
 test('抽獎區三個平台各一顆按鈕，不寫名額與參加步驟', () => {
