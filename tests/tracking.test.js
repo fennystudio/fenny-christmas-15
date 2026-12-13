@@ -89,9 +89,9 @@ test('copying the coupon code sends its own event', () => {
 
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const byPos = p => manifest.buttons.filter(b => b.position === p);
-const ORDER = ['迷你聖誕小麋鹿', '經典聖誕花環', '聖誕老公公花環', '迷你聖誕小雪人', '免膠繽紛聖誕花環',
-  '聖誕雪花掛飾', '聖誕圍巾小熊', 'Q萌聖誕花圈', '聖誕蓬蓬老公公', '熊熊守護聖誕樹',
-  '聖誕好運鈴', '冰雪童話聖誕樹', '繽紛聖誕樹', '糖果千層聖誕樹', '立體版聖誕老公公'];
+const ORDER = ['免膠繽紛聖誕花環', '繽紛聖誕樹', '迷你聖誕小麋鹿', '迷你聖誕小雪人', '經典聖誕花環',
+  '聖誕老公公花環', '糖果千層聖誕樹', '聖誕好運鈴', '冰雪童話聖誕樹', '聖誕蓬蓬老公公',
+  '聖誕雪花掛飾', '立體版聖誕老公公', '熊熊守護聖誕樹', 'Q萌聖誕花圈', '聖誕圍巾小熊'];
 const GUIDES = { candytree: 'candytree', colortree: 'christmas-tree', bell: 'bell',
   snowtree: 'snowtree', wreath: 'wreath', snowman: 'snowman' };
 
@@ -150,5 +150,26 @@ test('開獎時間前後自動切換抽獎區，其餘內容不受影響', () =>
   assert.equal(at('2026-12-16T20:59:59+08:00'), false);
   assert.equal(at('2026-12-16T21:00:00+08:00'), true);
   assert.equal(at('2026-12-16T13:00:00Z'), true);
-  assert.match(html, /class="draw-inner after-draw"/);
+  assert.match(html, /<p class="after-draw">已開獎/);
+});
+
+test('小圖、教學卡片、上下兩份材料包清單的順序一致', () => {
+  const kits = manifest.buttons.filter(b => b.position.startsWith('card_kit_')).map(b => b.url);
+  const grid = byPos('hero_grid').map(b => b.url.replace('#t-', ''));
+  assert.deepEqual(grid, manifest.buttons.filter(b => b.position.startsWith('card_video_')).map(b => b.position.slice(11)));
+  const top = byPos('top_series').map(b => b.url).filter(u => u.includes('/product/'));
+  const bottom = byPos('bottom_series').map(b => b.url);
+  assert.equal(top.length, 17);
+  assert.deepEqual(top, bottom);
+  assert.deepEqual(top.slice(0, 15), kits);
+});
+
+test('抽獎區只留重點，細則以貼文為準', () => {
+  const draw = html.match(/<section class="draw"[\s\S]*?<\/section>/)[0];
+  assert.match(draw, /聖誕抽獎最終章/);
+  assert.match(draw, /最想做的 DIY 材料包/);
+  assert.match(draw, /12\/16（三）21:00 開獎/);
+  assert.match(draw, /到抽獎貼文看怎麼參加/);
+  assert.equal((draw.match(/<a /g) || []).length, 2);
+  assert.doesNotMatch(html, /100 個讚|10 位|標記一位|<ol>/);
 });
