@@ -37,7 +37,7 @@ function run(search = '', hostname = 'fennystudio.github.io') {
 test('every outbound link has a unique stable ID and a manifest entry', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map(x => x[0]);
-  assert.equal(anchors.length, 112);
+  assert.equal(anchors.length, 111);
   assert.equal(manifest.buttons.length, anchors.length);
   assert.equal(new Set(manifest.buttons.map(b => b.id)).size, anchors.length);
   for (const b of manifest.buttons) {
@@ -49,7 +49,7 @@ test('every outbound link has a unique stable ID and a manifest entry', () => {
   assert.match(html, /<script defer src="analytics\.js\?v=20261214"><\/script>/);
 });
 
-test('all 112 real click handlers send distinct events without blocking links', () => {
+test('all 111 real click handlers send distinct events without blocking links', () => {
   const state = run();
   assert.match(state.loaded, /gtag\/js\?id=G-FEYLE5FWZZ$/);
   assert.ok(state.events().includes('xmas15_view'));
@@ -58,7 +58,7 @@ test('all 112 real click handlers send distinct events without blocking links', 
       preventDefault: () => assert.fail('navigation blocked') });
     assert.ok(state.events().includes('xmas15_click_' + link.dataset.trackId));
   }
-  assert.equal(state.events().filter(n => n.startsWith('xmas15_click_')).length, 112);
+  assert.equal(state.events().filter(n => n.startsWith('xmas15_click_')).length, 111);
 });
 
 test('QA visits and clicks never enter the production event namespace', () => {
@@ -89,8 +89,8 @@ test('copying the coupon code sends its own event', () => {
 
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const byPos = p => manifest.buttons.filter(b => b.position === p);
-const ORDER = ['免膠繽紛聖誕花環', '繽紛聖誕樹', '迷你聖誕小麋鹿', '迷你聖誕小雪人', '經典聖誕花環',
-  '聖誕老公公花環', '糖果千層聖誕樹', '聖誕好運鈴', '冰雪童話聖誕樹', '聖誕蓬蓬老公公',
+const ORDER = ['免膠繽紛聖誕花環', '繽紛聖誕樹', '迷你聖誕小麋鹿', '迷你聖誕小雪人', '聖誕老公公花環',
+  '糖果千層聖誕樹', '經典聖誕花環', '聖誕好運鈴', '冰雪童話聖誕樹', '聖誕蓬蓬老公公',
   '聖誕雪花掛飾', '立體版聖誕老公公', '熊熊守護聖誕樹', 'Q萌聖誕花圈', '聖誕圍巾小熊'];
 const GUIDES = { candytree: 'candytree', colortree: 'christmas-tree', bell: 'bell',
   snowtree: 'snowtree', wreath: 'wreath', snowman: 'snowman' };
@@ -164,12 +164,17 @@ test('小圖、教學卡片、上下兩份材料包清單的順序一致', () =>
   assert.deepEqual(top.slice(0, 15), kits);
 });
 
-test('抽獎區只留重點，細則以貼文為準', () => {
+test('抽獎統一導到 IG，抽獎區只有一顆按鈕，頁尾 Threads 保留', () => {
   const draw = html.match(/<section class="draw"[\s\S]*?<\/section>/)[0];
   assert.match(draw, /聖誕抽獎最終章/);
   assert.match(draw, /最想做的 DIY 材料包/);
   assert.match(draw, /12\/16（三）21:00 開獎/);
-  assert.match(draw, /到抽獎貼文看怎麼參加/);
-  assert.equal((draw.match(/<a /g) || []).length, 2);
+  assert.match(draw.replace(/<[^>]+>/g, ''), /IG 抽出 3 位，送「最想做的 DIY 材料包」/);
+  assert.equal((draw.match(/<a /g) || []).length, 1);
+  assert.match(draw, />到 IG 參加抽獎<\/a>/);
+  assert.match(byPos('draw_ig')[0].url, /^https:\/\/www\.instagram\.com\//);
+  assert.doesNotMatch(draw, /Threads/);
+  assert.equal(byPos('draw_threads').length, 0);
+  assert.equal(manifest.buttons.filter(b => b.url === 'https://www.threads.com/@fenny.studio').length, 1);
   assert.doesNotMatch(html, /100 個讚|10 位|標記一位|<ol>/);
 });

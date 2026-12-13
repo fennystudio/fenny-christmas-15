@@ -43,21 +43,21 @@
     },
     {
       "id": "b005",
-      "label": "聖誕花環",
-      "position": "top_series",
-      "url": "https://flowers.fenny-studio.com/product/christmas-wreath-diy/"
-    },
-    {
-      "id": "b006",
       "label": "老公公花環",
       "position": "top_series",
       "url": "https://flowers.fenny-studio.com/product/santa-claus-christmas-wreath-diy-kit/"
     },
     {
-      "id": "b007",
+      "id": "b006",
       "label": "糖果千層聖誕樹",
       "position": "top_series",
       "url": "https://flowers.fenny-studio.com/product/candy-layered-christmas-tree-bell-diy-kit/"
+    },
+    {
+      "id": "b007",
+      "label": "聖誕花環",
+      "position": "top_series",
+      "url": "https://flowers.fenny-studio.com/product/christmas-wreath-diy/"
     },
     {
       "id": "b008",
@@ -151,21 +151,21 @@
     },
     {
       "id": "b023",
-      "label": "經典聖誕花環",
-      "position": "hero_grid",
-      "url": "#t-classicwreath"
-    },
-    {
-      "id": "b024",
       "label": "聖誕老公公花環",
       "position": "hero_grid",
       "url": "#t-santawreath"
     },
     {
-      "id": "b025",
+      "id": "b024",
       "label": "糖果千層聖誕樹",
       "position": "hero_grid",
       "url": "#t-candytree"
+    },
+    {
+      "id": "b025",
+      "label": "經典聖誕花環",
+      "position": "hero_grid",
+      "url": "#t-classicwreath"
     },
     {
       "id": "b026",
@@ -229,462 +229,456 @@
     },
     {
       "id": "b036",
-      "label": "IG",
+      "label": "到 IG 參加抽獎",
       "position": "draw_ig",
       "url": "https://www.instagram.com/fenny.studio/"
     },
     {
       "id": "b037",
-      "label": "Threads",
-      "position": "draw_threads",
-      "url": "https://www.threads.com/@fenny.studio"
-    },
-    {
-      "id": "b038",
       "label": "📖 看圖解教學｜免膠繽紛聖誕花環",
       "position": "card_guide_wreath",
       "url": "https://fennystudio.github.io/fenny-wreath-tutorial/"
     },
     {
-      "id": "b039",
+      "id": "b038",
       "label": "免膠繽紛聖誕花環｜照片",
       "position": "card_photo_wreath",
       "url": "https://www.instagram.com/reel/Dgy1iiAhGHa/"
     },
     {
-      "id": "b040",
+      "id": "b039",
       "label": "▶ 看影片教學｜免膠繽紛聖誕花環",
       "position": "card_video_wreath",
       "url": "https://www.instagram.com/reel/Dgy1iiAhGHa/"
     },
     {
-      "id": "b041",
+      "id": "b040",
       "label": "🛒 選購材料包｜免膠繽紛聖誕花環",
       "position": "card_kit_wreath",
       "url": "https://flowers.fenny-studio.com/product/glue-free-colorful-christmas-wreath-diy-kit/"
     },
     {
-      "id": "b042",
+      "id": "b041",
       "label": "📖 看圖解教學｜繽紛聖誕樹",
       "position": "card_guide_colortree",
       "url": "https://fennystudio.github.io/fenny-christmas-tree-tutorial/"
     },
     {
-      "id": "b043",
+      "id": "b042",
       "label": "繽紛聖誕樹｜照片",
       "position": "card_photo_colortree",
       "url": "https://www.instagram.com/reel/DgfH98GhKWC/"
     },
     {
-      "id": "b044",
+      "id": "b043",
       "label": "▶ 看影片教學｜繽紛聖誕樹",
       "position": "card_video_colortree",
       "url": "https://www.instagram.com/reel/DgfH98GhKWC/"
     },
     {
-      "id": "b045",
+      "id": "b044",
       "label": "🛒 選購材料包｜繽紛聖誕樹",
       "position": "card_kit_colortree",
       "url": "https://flowers.fenny-studio.com/product/christmas-tree-diy/"
     },
     {
-      "id": "b046",
+      "id": "b045",
       "label": "迷你聖誕小麋鹿｜照片",
       "position": "card_photo_reindeer",
       "url": "https://www.instagram.com/reel/DfrtdKdhXO2/"
     },
     {
-      "id": "b047",
+      "id": "b046",
       "label": "▶ 看影片教學｜迷你聖誕小麋鹿",
       "position": "card_video_reindeer",
       "url": "https://www.instagram.com/reel/DfrtdKdhXO2/"
     },
     {
-      "id": "b048",
+      "id": "b047",
       "label": "🛒 選購材料包｜迷你聖誕小麋鹿",
       "position": "card_kit_reindeer",
       "url": "https://flowers.fenny-studio.com/product/mini-christmas-reindeer-diy-kit/"
     },
     {
-      "id": "b049",
+      "id": "b048",
       "label": "📖 看圖解教學｜迷你聖誕小雪人",
       "position": "card_guide_snowman",
       "url": "https://fennystudio.github.io/fenny-snowman-tutorial/"
     },
     {
-      "id": "b050",
+      "id": "b049",
       "label": "迷你聖誕小雪人｜照片",
       "position": "card_photo_snowman",
       "url": "https://www.instagram.com/reel/Df7BSsvumx9/"
     },
     {
-      "id": "b051",
+      "id": "b050",
       "label": "▶ 看影片教學｜迷你聖誕小雪人",
       "position": "card_video_snowman",
       "url": "https://www.instagram.com/reel/Df7BSsvumx9/"
     },
     {
-      "id": "b052",
+      "id": "b051",
       "label": "🛒 選購材料包｜迷你聖誕小雪人",
       "position": "card_kit_snowman",
       "url": "https://flowers.fenny-studio.com/product/mini-christmas-snowman-diy-kit/"
     },
     {
-      "id": "b053",
-      "label": "經典聖誕花環｜照片",
-      "position": "card_photo_classicwreath",
-      "url": "https://www.instagram.com/reel/DgB6WiCtPP_/"
-    },
-    {
-      "id": "b054",
-      "label": "▶ 看影片教學｜經典聖誕花環",
-      "position": "card_video_classicwreath",
-      "url": "https://www.instagram.com/reel/DgB6WiCtPP_/"
-    },
-    {
-      "id": "b055",
-      "label": "🛒 選購材料包｜經典聖誕花環",
-      "position": "card_kit_classicwreath",
-      "url": "https://flowers.fenny-studio.com/product/christmas-wreath-diy/"
-    },
-    {
-      "id": "b056",
+      "id": "b052",
       "label": "聖誕老公公花環｜照片",
       "position": "card_photo_santawreath",
       "url": "https://www.instagram.com/reel/DfzSoRDSvJI/"
     },
     {
-      "id": "b057",
+      "id": "b053",
       "label": "▶ 看影片教學｜聖誕老公公花環",
       "position": "card_video_santawreath",
       "url": "https://www.instagram.com/reel/DfzSoRDSvJI/"
     },
     {
-      "id": "b058",
+      "id": "b054",
       "label": "🛒 選購材料包｜聖誕老公公花環",
       "position": "card_kit_santawreath",
       "url": "https://flowers.fenny-studio.com/product/santa-claus-christmas-wreath-diy-kit/"
     },
     {
-      "id": "b059",
+      "id": "b055",
       "label": "📖 看圖解教學｜糖果千層聖誕樹",
       "position": "card_guide_candytree",
       "url": "https://fennystudio.github.io/fenny-candytree-tutorial/"
     },
     {
-      "id": "b060",
+      "id": "b056",
       "label": "糖果千層聖誕樹｜照片",
       "position": "card_photo_candytree",
       "url": "https://www.instagram.com/reel/DghoUUPhL47/"
     },
     {
-      "id": "b061",
+      "id": "b057",
       "label": "▶ 看影片教學｜糖果千層聖誕樹",
       "position": "card_video_candytree",
       "url": "https://www.instagram.com/reel/DghoUUPhL47/"
     },
     {
-      "id": "b062",
+      "id": "b058",
       "label": "🛒 選購材料包｜糖果千層聖誕樹",
       "position": "card_kit_candytree",
       "url": "https://flowers.fenny-studio.com/product/candy-layered-christmas-tree-bell-diy-kit/"
     },
     {
-      "id": "b063",
+      "id": "b059",
+      "label": "經典聖誕花環｜照片",
+      "position": "card_photo_classicwreath",
+      "url": "https://www.instagram.com/reel/DgB6WiCtPP_/"
+    },
+    {
+      "id": "b060",
+      "label": "▶ 看影片教學｜經典聖誕花環",
+      "position": "card_video_classicwreath",
+      "url": "https://www.instagram.com/reel/DgB6WiCtPP_/"
+    },
+    {
+      "id": "b061",
+      "label": "🛒 選購材料包｜經典聖誕花環",
+      "position": "card_kit_classicwreath",
+      "url": "https://flowers.fenny-studio.com/product/christmas-wreath-diy/"
+    },
+    {
+      "id": "b062",
       "label": "📖 看圖解教學｜聖誕好運鈴",
       "position": "card_guide_bell",
       "url": "https://fennystudio.github.io/fenny-bell-tutorial/"
     },
     {
-      "id": "b064",
+      "id": "b063",
       "label": "聖誕好運鈴｜照片",
       "position": "card_photo_bell",
       "url": "https://www.instagram.com/reel/DgZ5BUrhmai/"
     },
     {
-      "id": "b065",
+      "id": "b064",
       "label": "▶ 看影片教學｜聖誕好運鈴",
       "position": "card_video_bell",
       "url": "https://www.instagram.com/reel/DgZ5BUrhmai/"
     },
     {
-      "id": "b066",
+      "id": "b065",
       "label": "🛒 選購材料包｜聖誕好運鈴",
       "position": "card_kit_bell",
       "url": "https://flowers.fenny-studio.com/product/christmas-lucky-bell-diy-kit/"
     },
     {
-      "id": "b067",
+      "id": "b066",
       "label": "📖 看圖解教學｜冰雪童話聖誕樹",
       "position": "card_guide_snowtree",
       "url": "https://fennystudio.github.io/fenny-snowtree-tutorial/"
     },
     {
-      "id": "b068",
+      "id": "b067",
       "label": "冰雪童話聖誕樹｜照片",
       "position": "card_photo_snowtree",
       "url": "https://www.instagram.com/reel/DgPhJXQqHgj/"
     },
     {
-      "id": "b069",
+      "id": "b068",
       "label": "▶ 看影片教學｜冰雪童話聖誕樹",
       "position": "card_video_snowtree",
       "url": "https://www.instagram.com/reel/DgPhJXQqHgj/"
     },
     {
-      "id": "b070",
+      "id": "b069",
       "label": "🛒 選購材料包｜冰雪童話聖誕樹",
       "position": "card_kit_snowtree",
       "url": "https://flowers.fenny-studio.com/product/ice-fairy-snow-tree-bell-diy-kit/"
     },
     {
-      "id": "b071",
+      "id": "b070",
       "label": "聖誕蓬蓬老公公｜照片",
       "position": "card_photo_pompomsanta",
       "url": "https://www.instagram.com/reel/DfZgdiTkdQS/"
     },
     {
-      "id": "b072",
+      "id": "b071",
       "label": "▶ 看影片教學｜聖誕蓬蓬老公公",
       "position": "card_video_pompomsanta",
       "url": "https://www.instagram.com/reel/DfZgdiTkdQS/"
     },
     {
-      "id": "b073",
+      "id": "b072",
       "label": "🛒 選購材料包｜聖誕蓬蓬老公公",
       "position": "card_kit_pompomsanta",
       "url": "https://flowers.fenny-studio.com/product/christmas-pompom-santa-diy-kit/"
     },
     {
-      "id": "b074",
+      "id": "b073",
       "label": "聖誕雪花掛飾｜照片",
       "position": "card_photo_snowflake",
       "url": "https://www.instagram.com/reel/DQ9CU9_k0Vt/"
     },
     {
-      "id": "b075",
+      "id": "b074",
       "label": "▶ 看影片教學｜聖誕雪花掛飾",
       "position": "card_video_snowflake",
       "url": "https://www.instagram.com/reel/DQ9CU9_k0Vt/"
     },
     {
-      "id": "b076",
+      "id": "b075",
       "label": "🛒 選購材料包｜聖誕雪花掛飾",
       "position": "card_kit_snowflake",
       "url": "https://flowers.fenny-studio.com/product/snowflake-diy/"
     },
     {
-      "id": "b077",
+      "id": "b076",
       "label": "立體版聖誕老公公｜照片",
       "position": "card_photo_starsanta",
       "url": "https://www.instagram.com/reel/DgxJ3AawGNy/"
     },
     {
-      "id": "b078",
+      "id": "b077",
       "label": "▶ 看影片教學｜立體版聖誕老公公",
       "position": "card_video_starsanta",
       "url": "https://www.instagram.com/reel/DgxJ3AawGNy/"
     },
     {
-      "id": "b079",
+      "id": "b078",
       "label": "🛒 選購材料包｜立體版聖誕老公公",
       "position": "card_kit_starsanta",
       "url": "https://flowers.fenny-studio.com/product/star-wish-santa-claus-diy-kit/"
     },
     {
-      "id": "b080",
+      "id": "b079",
       "label": "熊熊守護聖誕樹｜照片",
       "position": "card_photo_beartree",
       "url": "https://www.instagram.com/reel/DfmaX2Mtfi_/"
     },
     {
-      "id": "b081",
+      "id": "b080",
       "label": "▶ 看影片教學｜熊熊守護聖誕樹",
       "position": "card_video_beartree",
       "url": "https://www.instagram.com/reel/DfmaX2Mtfi_/"
     },
     {
-      "id": "b082",
+      "id": "b081",
       "label": "🛒 選購材料包｜熊熊守護聖誕樹",
       "position": "card_kit_beartree",
       "url": "https://flowers.fenny-studio.com/product/bear-guardian-christmas-tree-diy-kit/"
     },
     {
-      "id": "b083",
+      "id": "b082",
       "label": "Q萌聖誕花圈｜照片",
       "position": "card_photo_qwreath",
       "url": "https://www.instagram.com/reel/DgkM26nuRdd/"
     },
     {
-      "id": "b084",
+      "id": "b083",
       "label": "▶ 看影片教學｜Q萌聖誕花圈",
       "position": "card_video_qwreath",
       "url": "https://www.instagram.com/reel/DgkM26nuRdd/"
     },
     {
-      "id": "b085",
+      "id": "b084",
       "label": "🛒 選購材料包｜Q萌聖誕花圈",
       "position": "card_kit_qwreath",
       "url": "https://flowers.fenny-studio.com/product/q-christmas-wreath/"
     },
     {
-      "id": "b086",
+      "id": "b085",
       "label": "聖誕圍巾小熊｜照片",
       "position": "card_photo_scarfbear",
       "url": "https://www.instagram.com/reel/DfPKfGaCKKA/"
     },
     {
-      "id": "b087",
+      "id": "b086",
       "label": "▶ 看影片教學｜聖誕圍巾小熊",
       "position": "card_video_scarfbear",
       "url": "https://www.instagram.com/reel/DfPKfGaCKKA/"
     },
     {
-      "id": "b088",
+      "id": "b087",
       "label": "🛒 選購材料包｜聖誕圍巾小熊",
       "position": "card_kit_scarfbear",
       "url": "https://flowers.fenny-studio.com/product/christmas-scarf-bear-diy-kit/"
     },
     {
-      "id": "b089",
+      "id": "b088",
       "label": "🎄 逛逛完整聖誕手作系列 ›",
       "position": "promo_all",
       "url": "https://flowers.fenny-studio.com/product-category/christmas/"
     },
     {
-      "id": "b090",
+      "id": "b089",
       "label": "免膠繽紛聖誕花環",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/glue-free-colorful-christmas-wreath-diy-kit/"
     },
     {
-      "id": "b091",
+      "id": "b090",
       "label": "繽紛聖誕樹",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/christmas-tree-diy/"
     },
     {
-      "id": "b092",
+      "id": "b091",
       "label": "迷你聖誕小麋鹿",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/mini-christmas-reindeer-diy-kit/"
     },
     {
-      "id": "b093",
+      "id": "b092",
       "label": "迷你聖誕雪人",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/mini-christmas-snowman-diy-kit/"
     },
     {
-      "id": "b094",
-      "label": "聖誕花環",
-      "position": "bottom_series",
-      "url": "https://flowers.fenny-studio.com/product/christmas-wreath-diy/"
-    },
-    {
-      "id": "b095",
+      "id": "b093",
       "label": "聖誕老公公花環",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/santa-claus-christmas-wreath-diy-kit/"
     },
     {
-      "id": "b096",
+      "id": "b094",
       "label": "糖果千層聖誕樹",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/candy-layered-christmas-tree-bell-diy-kit/"
     },
     {
-      "id": "b097",
+      "id": "b095",
+      "label": "聖誕花環",
+      "position": "bottom_series",
+      "url": "https://flowers.fenny-studio.com/product/christmas-wreath-diy/"
+    },
+    {
+      "id": "b096",
       "label": "聖誕好運鈴",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/christmas-lucky-bell-diy-kit/"
     },
     {
-      "id": "b098",
+      "id": "b097",
       "label": "冰雪童話聖誕樹",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/ice-fairy-snow-tree-bell-diy-kit/"
     },
     {
-      "id": "b099",
+      "id": "b098",
       "label": "聖誕蓬蓬老公公",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/christmas-pompom-santa-diy-kit/"
     },
     {
-      "id": "b100",
+      "id": "b099",
       "label": "聖誕雪花掛飾",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/snowflake-diy/"
     },
     {
-      "id": "b101",
+      "id": "b100",
       "label": "星願聖誕老公公",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/star-wish-santa-claus-diy-kit/"
     },
     {
-      "id": "b102",
+      "id": "b101",
       "label": "熊熊守護聖誕樹",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/bear-guardian-christmas-tree-diy-kit/"
     },
     {
-      "id": "b103",
+      "id": "b102",
       "label": "Q萌花環",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/q-christmas-wreath/"
     },
     {
-      "id": "b104",
+      "id": "b103",
       "label": "聖誕圍巾小熊",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/christmas-scarf-bear-diy-kit/"
     },
     {
-      "id": "b105",
+      "id": "b104",
       "label": "聖誕老公公掛飾",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/santa-diy/"
     },
     {
-      "id": "b106",
+      "id": "b105",
       "label": "彩虹夢境大型樹",
       "position": "bottom_series",
       "url": "https://flowers.fenny-studio.com/product/rainbow-dream-65cm-pipe-cleaner-christmas-tree/"
     },
     {
-      "id": "b107",
+      "id": "b106",
       "label": "🎄 逛全部聖誕系列材料包 ›",
       "position": "bottom_all",
       "url": "https://flowers.fenny-studio.com/product-category/christmas/"
     },
     {
-      "id": "b108",
+      "id": "b107",
       "label": "📷 Instagram @fenny.studio",
       "position": "footer",
       "url": "https://www.instagram.com/fenny.studio/"
     },
     {
-      "id": "b109",
+      "id": "b108",
       "label": "🧵 Threads @fenny.studio",
       "position": "footer",
       "url": "https://www.threads.com/@fenny.studio"
     },
     {
-      "id": "b110",
+      "id": "b109",
       "label": "👍 Facebook 芬妮手作粉專",
       "position": "footer",
       "url": "https://www.facebook.com/profile.php?id=100064862569528"
     },
     {
-      "id": "b111",
+      "id": "b110",
       "label": "💬 LINE 加好友",
       "position": "footer",
       "url": "https://lin.ee/117MDRD"
     },
     {
-      "id": "b112",
+      "id": "b111",
       "label": "🛒 線上商店 flowers.fenny-studio.com",
       "position": "footer",
       "url": "https://flowers.fenny-studio.com/"
