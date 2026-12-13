@@ -1,0 +1,154 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'tracking.json'), 'utf8'));
+
+function run(search = '', hostname = 'fennystudio.github.io') {
+  const links = manifest.buttons.map(b => ({
+    dataset: { trackId: b.id, trackLabel: b.label, trackPosition: b.position }, href: b.url
+  }));
+  const listeners = {};
+  let visibility;
+  let loaded;
+  const context = {
+    URLSearchParams, Date, Set,
+    location: { search, hostname, href: 'https://' + hostname + '/fenny-christmas-15/' + search },
+    IntersectionObserver: function (callback) {
+      visibility = callback;
+      this.observe = () => {};
+      this.unobserve = () => {};
+    },
+    document: {
+      createElement: () => ({}),
+      head: { appendChild: tag => { loaded = tag.src; } },
+      addEventListener: (name, callback) => { listeners[name] = callback; },
+      querySelectorAll: () => links
+    }
+  };
+  context.window = context;
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'analytics.js'), 'utf8'), context);
+  return { context, links, listeners, visibility, loaded,
+    events: () => (context.dataLayer || []).filter(x => x[0] === 'event').map(x => x[1]) };
+}
+
+test('every outbound link has a unique stable ID and a manifest entry', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map(x => x[0]);
+  assert.equal(anchors.length, 112);
+  assert.equal(manifest.buttons.length, anchors.length);
+  assert.equal(new Set(manifest.buttons.map(b => b.id)).size, anchors.length);
+  for (const b of manifest.buttons) {
+    const anchor = anchors.find(a => a.includes(`data-track-id="${b.id}"`));
+    assert.ok(anchor, b.id);
+    assert.ok(anchor.includes(`data-track-position="${b.position}"`));
+    assert.ok(anchor.includes(`href="${b.url}"`));
+  }
+  assert.match(html, /<script defer src="analytics\.js\?v=20261214"><\/script>/);
+});
+
+test('all 112 real click handlers send distinct events without blocking links', () => {
+  const state = run();
+  assert.match(state.loaded, /gtag\/js\?id=G-FEYLE5FWZZ$/);
+  assert.ok(state.events().includes('xmas15_view'));
+  for (const link of state.links) {
+    state.listeners.click({ target: { closest: () => link },
+      preventDefault: () => assert.fail('navigation blocked') });
+    assert.ok(state.events().includes('xmas15_click_' + link.dataset.trackId));
+  }
+  assert.equal(state.events().filter(n => n.startsWith('xmas15_click_')).length, 112);
+});
+
+test('QA visits and clicks never enter the production event namespace', () => {
+  const state = run('?fenny_qa=1&qa_run=smoke23');
+  state.listeners.click({ target: { closest: () => state.links[0] } });
+  assert.ok(state.events().every(n => n.startsWith('xmas15_qa_smoke23_')));
+  const config = state.context.dataLayer.find(x => x[0] === 'config')[2];
+  assert.equal(config.send_page_view, false);
+});
+
+test('visible impressions deduplicate; right clicks are ignored, middle clicks count', () => {
+  const state = run();
+  const link = state.links[0];
+  const entry = { target: link, isIntersecting: true, intersectionRatio: 0.8 };
+  state.visibility([entry, entry]);
+  assert.equal(state.events().filter(n => n === 'xmas15_seen_b001').length, 1);
+  state.listeners.auxclick({ type: 'auxclick', button: 2, target: { closest: () => link } });
+  assert.equal(state.events().filter(n => n === 'xmas15_click_b001').length, 0);
+  state.listeners.auxclick({ type: 'auxclick', button: 1, target: { closest: () => link } });
+  assert.equal(state.events().filter(n => n === 'xmas15_click_b001').length, 1);
+});
+
+test('copying the coupon code sends its own event', () => {
+  const state = run();
+  state.listeners.click({ type: 'click', target: { closest: sel => (sel.includes('button') ? {} : null) } });
+  assert.ok(state.events().includes('xmas15_coupon_copy'));
+});
+
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const byPos = p => manifest.buttons.filter(b => b.position === p);
+const ORDER = ['迷你聖誕小麋鹿', '經典聖誕花環', '聖誕老公公花環', '迷你聖誕小雪人', '免膠繽紛聖誕花環',
+  '聖誕雪花掛飾', '聖誕圍巾小熊', 'Q萌聖誕花圈', '聖誕蓬蓬老公公', '熊熊守護聖誕樹',
+  '聖誕好運鈴', '冰雪童話聖誕樹', '繽紛聖誕樹', '糖果千層聖誕樹', '立體版聖誕老公公'];
+const GUIDES = { candytree: 'candytree', colortree: 'christmas-tree', bell: 'bell',
+  snowtree: 'snowtree', wreath: 'wreath', snowman: 'snowman' };
+
+test('本機預覽與其他網域完全不送追蹤數據', () => {
+  for (const host of ['localhost', '127.0.0.1', '', 'example.com']) {
+    const state = run('', host);
+    assert.equal(state.loaded, undefined, host);
+    assert.equal(state.context.dataLayer, undefined, host);
+    assert.deepEqual(state.listeners, {}, host);
+  }
+});
+
+test('15 張卡片順序正確，照片與主按鈕都連同一支 IG Reels，且 15 支不重複', () => {
+  const names = [...html.matchAll(/<h3>([^<]+)<\/h3>\s*<p>/g)].map(x => x[1]);
+  assert.deepEqual(names, ORDER);
+  const videos = manifest.buttons.filter(b => b.position.startsWith('card_video_'));
+  assert.equal(videos.length, 15);
+  assert.equal(new Set(videos.map(b => b.url)).size, 15);
+  const evidence = JSON.parse(fs.readFileSync(path.join(root, 'tests/reels.json'), 'utf8'));
+  videos.forEach((b, i) => {
+    assert.match(b.url, /^https:\/\/www\.instagram\.com\/reel\/[\w-]{11}\/$/);
+    assert.equal(byPos(b.position.replace('video', 'photo'))[0].url, b.url);
+    assert.equal(evidence[i].name, ORDER[i]);
+    assert.equal(evidence[i].permalink, b.url);
+    assert.equal(evidence[i].media_product_type, 'REELS');
+  });
+});
+
+test('只有 6 款有看圖解教學，各自連到自己的教學頁；15 款都有材料包', () => {
+  const guides = manifest.buttons.filter(b => b.position.startsWith('card_guide_'));
+  assert.deepEqual(guides.map(b => b.position.slice(11)).sort(), Object.keys(GUIDES).sort());
+  for (const b of guides) {
+    assert.equal(b.url, `https://fennystudio.github.io/fenny-${GUIDES[b.position.slice(11)]}-tutorial/`);
+  }
+  const kits = manifest.buttons.filter(b => b.position.startsWith('card_kit_'));
+  assert.equal(kits.length, 15);
+  assert.equal(new Set(kits.map(b => b.url)).size, 15);
+  for (const b of kits) assert.match(b.url, /^https:\/\/flowers\.fenny-studio\.com\/product\//);
+});
+
+test('冰雪童話聖誕樹與糖果千層聖誕樹一律寫全名', () => {
+  const text = html.replace(/<style>[\s\S]*?<\/style>/, '');
+  assert.doesNotMatch(text, /冰雪童話(?!聖誕樹)/);
+  assert.doesNotMatch(text, /糖果千層(?!聖誕樹)/);
+});
+
+test('開獎時間前後自動切換抽獎區，其餘內容不受影響', () => {
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1];
+  const at = iso => {
+    const classes = new Set();
+    const FakeDate = { parse: Date.parse, now: () => Date.parse(iso) };
+    vm.runInNewContext(script, { Date: FakeDate, setInterval: () => 1, clearInterval: () => {},
+      document: { title: '', addEventListener: () => {}, documentElement: { classList: { add: c => classes.add(c) } } } });
+    return classes.has('drawn');
+  };
+  assert.equal(at('2026-12-16T20:59:59+08:00'), false);
+  assert.equal(at('2026-12-16T21:00:00+08:00'), true);
+  assert.equal(at('2026-12-16T13:00:00Z'), true);
+  assert.match(html, /class="draw-inner after-draw"/);
+});
