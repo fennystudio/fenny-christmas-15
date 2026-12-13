@@ -76,6 +76,7 @@
   .picks-head { text-align: center; margin-bottom: 14px; }
   .picks-head .tag { display: inline-block; background: var(--red-soft); color: var(--red-deep); padding: 5px 14px; border-radius: 20px; font-size: 12px; letter-spacing: 2px; font-weight: 700; margin-bottom: 10px; }
   .picks-head h2 { font-size: clamp(22px, 6vw, 32px); font-weight: 800; }
+  .picks-head h2 span { display: inline-block; } /* 手機只在兩段之間換行 */
   .grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (min-width: 720px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
   /* 滑到卡片時要讓開置頂材料包列（高約 152） */
@@ -87,7 +88,7 @@
   .card-body h3 { font-size: clamp(15px, 4.2vw, 19px); font-weight: 800; line-height: 1.35; }
   .card-body p { color: var(--ink-soft); font-size: clamp(12.5px, 3.4vw, 14.5px); line-height: 1.55; margin: 5px 0 8px; }
   .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
-  .chips li { background: var(--red-light); color: var(--red-deep); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .chips li { background: var(--red-light); color: var(--red-deep); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
   .btn-learn, .btn-guide, .btn-kit { display: block; text-align: center; text-decoration: none; border-radius: 22px; font-weight: 800; font-size: clamp(13px, 3.7vw, 15.5px); padding: 9px 6px; }
   .btn-learn { background: var(--red); color: #fff; margin-top: auto; box-shadow: 0 6px 16px rgba(166,52,44,.22); }
   .btn-guide { background: var(--red-soft); color: var(--red-deep); margin-top: 7px; border: 1.5px solid transparent; }
@@ -102,7 +103,7 @@
   .coupon .ct { font-weight: 800; color: var(--red-deep); font-size: clamp(15px, 4vw, 17px); }
   .coupon .code { font-size: clamp(30px, 9vw, 40px); font-weight: 900; letter-spacing: 4px; color: var(--red); margin: 2px 0; }
   .coupon .cd { font-size: clamp(14px, 3.8vw, 16px); font-weight: 700; }
-  .coupon .note { font-size: 12px; color: var(--ink-muted); margin-top: 6px; line-height: 1.6; }
+  .coupon .note { font-size: 12px; color: var(--ink-muted); margin-top: 6px; line-height: 1.6; text-wrap: balance; }
   .copy-btn { margin-top: 10px; border: 0; background: var(--red); color: #fff; font-family: inherit; font-weight: 800; font-size: 14px; padding: 8px 20px; border-radius: 20px; cursor: pointer; }
   .btn-all { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; background: var(--green); color: #fff; text-decoration: none; padding: 13px 24px; border-radius: 28px; font-weight: 800; font-size: clamp(15px,4vw,18px); box-shadow: 0 10px 26px rgba(62,123,90,.24); }
 
@@ -207,7 +208,7 @@
 <section class="picks" id="picks">
   <div class="picks-head">
     <div class="tag">15 款影片教學</div>
-    <h2>挑一款喜歡的，開始你的聖誕手作時光 ✨</h2>
+    <h2><span>這些都是芬妮為聖誕節</span><span>研發的毛根手作！</span></h2>
   </div>
   <div class="grid">
     <article class="card" id="t-wreath">
@@ -226,7 +227,7 @@
       <div class="card-body">
         <h3>繽紛聖誕樹</h3>
         <p>一片片毛根樹葉，貼出會發光的小聖誕樹</p>
-        <ul class="chips"><li>會發光</li></ul>
+        <ul class="chips"><li>附彩色燈串</li></ul>
         <a class="btn-learn" href="https://www.instagram.com/reel/DgfH98GhKWC/" target="_blank" rel="noopener" data-track-id="b043" data-track-position="card_video_colortree" data-track-label="▶ 看影片教學｜繽紛聖誕樹">▶ 看影片教學</a>
         <a class="btn-guide" href="https://fennystudio.github.io/fenny-christmas-tree-tutorial/" target="_blank" rel="noopener" data-track-id="b041" data-track-position="card_guide_colortree" data-track-label="📖 看圖解教學｜繽紛聖誕樹">📖 看圖解教學</a>
         <a class="btn-kit" href="https://flowers.fenny-studio.com/product/christmas-tree-diy/" target="_blank" rel="noopener" data-track-id="b044" data-track-position="card_kit_colortree" data-track-label="🛒 選購材料包｜繽紛聖誕樹">🛒 選購材料包</a>
@@ -279,7 +280,7 @@
       <div class="card-body">
         <h3>經典聖誕花環</h3>
         <p>胖嘟嘟、毛絨絨，超可愛的聖誕花圈</p>
-        <ul class="chips"><li>直徑約 14 公分</li></ul>
+        <ul class="chips"><li>七款聖誕配色</li></ul>
         <a class="btn-learn" href="https://www.instagram.com/reel/DgB6WiCtPP_/" target="_blank" rel="noopener" data-track-id="b060" data-track-position="card_video_classicwreath" data-track-label="▶ 看影片教學｜經典聖誕花環">▶ 看影片教學</a>
         <a class="btn-kit" href="https://flowers.fenny-studio.com/product/christmas-wreath-diy/" target="_blank" rel="noopener" data-track-id="b061" data-track-position="card_kit_classicwreath" data-track-label="🛒 選購材料包｜經典聖誕花環">🛒 選購材料包</a>
       </div>
@@ -289,7 +290,7 @@
       <div class="card-body">
         <h3>聖誕好運鈴</h3>
         <p>一層一層的毛根樹葉，疊出會叮鈴響的小聖誕樹</p>
-        <ul class="chips"><li>會叮鈴響</li></ul>
+        <ul class="chips"><li>有四種漸層色！</li></ul>
         <a class="btn-learn" href="https://www.instagram.com/reel/DgZ5BUrhmai/" target="_blank" rel="noopener" data-track-id="b064" data-track-position="card_video_bell" data-track-label="▶ 看影片教學｜聖誕好運鈴">▶ 看影片教學</a>
         <a class="btn-guide" href="https://fennystudio.github.io/fenny-bell-tutorial/" target="_blank" rel="noopener" data-track-id="b062" data-track-position="card_guide_bell" data-track-label="📖 看圖解教學｜聖誕好運鈴">📖 看圖解教學</a>
         <a class="btn-kit" href="https://flowers.fenny-studio.com/product/christmas-lucky-bell-diy-kit/" target="_blank" rel="noopener" data-track-id="b065" data-track-position="card_kit_bell" data-track-label="🛒 選購材料包｜聖誕好運鈴">🛒 選購材料包</a>
@@ -321,7 +322,7 @@
       <div class="card-body">
         <h3>聖誕雪花掛飾</h3>
         <p>零難度、超簡單，做一片毛茸茸的小雪花</p>
-        <ul class="chips"><li>直徑約 12 公分</li></ul>
+        <ul class="chips"><li>附緞帶小鈴鐺</li></ul>
         <a class="btn-learn" href="https://www.instagram.com/reel/DQ9CU9_k0Vt/" target="_blank" rel="noopener" data-track-id="b074" data-track-position="card_video_snowflake" data-track-label="▶ 看影片教學｜聖誕雪花掛飾">▶ 看影片教學</a>
         <a class="btn-kit" href="https://flowers.fenny-studio.com/product/snowflake-diy/" target="_blank" rel="noopener" data-track-id="b075" data-track-position="card_kit_snowflake" data-track-label="🛒 選購材料包｜聖誕雪花掛飾">🛒 選購材料包</a>
       </div>
@@ -331,7 +332,7 @@
       <div class="card-body">
         <h3>立體版聖誕老公公</h3>
         <p>胖嘟嘟的身體、彎彎的帽子，懷裡還抱著一顆星星</p>
-        <ul class="chips"><li>官網品名：星願聖誕老公公</li></ul>
+        <ul class="chips"><li>最具挑戰的可愛手作</li></ul>
         <a class="btn-learn" href="https://www.instagram.com/reel/DgxJ3AawGNy/" target="_blank" rel="noopener" data-track-id="b077" data-track-position="card_video_starsanta" data-track-label="▶ 看影片教學｜立體版聖誕老公公">▶ 看影片教學</a>
         <a class="btn-kit" href="https://flowers.fenny-studio.com/product/star-wish-santa-claus-diy-kit/" target="_blank" rel="noopener" data-track-id="b078" data-track-position="card_kit_starsanta" data-track-label="🛒 選購材料包｜立體版聖誕老公公">🛒 選購材料包</a>
       </div>
@@ -341,7 +342,7 @@
       <div class="card-body">
         <h3>熊熊守護聖誕樹</h3>
         <p>從毛根樹葉、熊臉到糖果圍巾，一步一步完成</p>
-        <ul class="chips"><li>可直立擺放</li></ul>
+        <ul class="chips"><li>超萌聖誕樹</li></ul>
         <a class="btn-learn" href="https://www.instagram.com/reel/DfmaX2Mtfi_/" target="_blank" rel="noopener" data-track-id="b080" data-track-position="card_video_beartree" data-track-label="▶ 看影片教學｜熊熊守護聖誕樹">▶ 看影片教學</a>
         <a class="btn-kit" href="https://flowers.fenny-studio.com/product/bear-guardian-christmas-tree-diy-kit/" target="_blank" rel="noopener" data-track-id="b081" data-track-position="card_kit_beartree" data-track-label="🛒 選購材料包｜熊熊守護聖誕樹">🛒 選購材料包</a>
       </div>
@@ -371,7 +372,7 @@
       <div class="card-body">
         <h3>藍莓寶寶</h3>
         <p>圓滾滾的身體、小小笑臉，蒂頭還做成一朵花</p>
-        <ul class="chips"><li>加碼款</li></ul>
+        <ul class="chips"><li>寓意攔「莓」運</li></ul>
         <a class="btn-learn" href="https://www.instagram.com/reel/DdYx2ScgPMT/" target="_blank" rel="noopener" data-track-id="b089" data-track-position="card_video_blueberry" data-track-label="▶ 看影片教學｜藍莓寶寶">▶ 看影片教學</a>
         <a class="btn-kit" href="https://flowers.fenny-studio.com/product/blueberry-lucky-charm-diy-kit/" target="_blank" rel="noopener" data-track-id="b090" data-track-position="card_kit_blueberry" data-track-label="🛒 選購材料包｜藍莓寶寶">🛒 選購材料包</a>
       </div>
@@ -387,7 +388,7 @@
       <div class="ct">🎁 聖誕限定小禮物</div>
       <div class="code">XMAS50</div>
       <div class="cd">結帳輸入優惠碼<br>聖誕 DIY 材料包現折 NT$50</div>
-      <div class="note">每人限用一次・可與官網材料包滿額現折合併使用<br>成品代製、加購品與加碼款「藍莓寶寶」不適用</div>
+      <div class="note">每人限用一次・可與官網材料包滿額現折合併使用<br>成品代製、加購品與<span style="display:inline-block">「藍莓寶寶」不適用</span></div>
       <button class="copy-btn" type="button" data-copy="XMAS50">複製優惠碼</button>
     </div>
     <a class="btn-all" href="https://flowers.fenny-studio.com/product-category/christmas/" target="_blank" rel="noopener" data-track-id="b091" data-track-position="promo_all" data-track-label="🎄 逛逛完整聖誕手作系列 ›">🎄 逛逛完整聖誕手作系列 ›</a>

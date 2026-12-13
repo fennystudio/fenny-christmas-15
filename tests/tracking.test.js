@@ -135,14 +135,14 @@ test('只有 6 款有看圖解教學，各自連到自己的教學頁；每張�
 
 test('藍莓寶寶是加碼款：只出現在卡片區，標明不適用優惠碼，頁面仍寫 15 款', () => {
   const card = html.match(/<article class="card" id="t-blueberry">[\s\S]*?<\/article>/)[0];
-  assert.match(card, /<li>加碼款<\/li>/);
+  assert.match(card, /<li>寓意攔「莓」運<\/li>/);
   assert.doesNotMatch(card, /看圖解教學/);
   const mine = manifest.buttons.filter(b => /藍莓|blueberry/.test(b.label + b.position + b.url));
   assert.deepEqual(mine.map(b => b.position), ['card_photo_blueberry', 'card_video_blueberry', 'card_kit_blueberry']);
   assert.equal(byPos('hero_grid').length, 15);
   assert.match(html.match(/<div class="coupon">[\s\S]*?<\/button>/)[0], /藍莓寶寶」不適用/);
   assert.match(html, /<h1>15 款<br>聖誕手作教學<\/h1>/);
-  assert.doesNotMatch(html, /16 款|挑一款開始做/);
+  assert.doesNotMatch(html, /16 款|挑一款開始做|加碼款/);
 });
 
 test('冰雪童話聖誕樹與糖果千層聖誕樹一律寫全名', () => {
@@ -203,4 +203,13 @@ test('抽獎區在主視覺裡，排在標題之後、15 張小圖之前，沒�
   assert.equal(byPos('hero_draw').length, 0);
   assert.equal((hero.match(/聖誕抽獎最終章/g) || []).length, 1);
   for (const b of byPos('hero_grid')) assert.ok(html.includes(`id="${b.url.slice(1)}"`), b.url);
+});
+
+test('卡片區大標與小標籤照指定文字', () => {
+  assert.match(html, /<h2><span>這些都是芬妮為聖誕節<\/span><span>研發的毛根手作！<\/span><\/h2>/);
+  const tag = key => html.match(new RegExp(`id="t-${key}">[\\s\\S]*?<ul class="chips"><li>([^<]+)</li>`))[1];
+  const TAGS = { bell: '有四種漸層色！', colortree: '附彩色燈串', starsanta: '最具挑戰的可愛手作', beartree: '超萌聖誕樹',
+    blueberry: '寓意攔「莓」運', snowflake: '附緞帶小鈴鐺', classicwreath: '七款聖誕配色' };
+  for (const [key, text] of Object.entries(TAGS)) assert.equal(tag(key), text);
+  assert.doesNotMatch(html.match(/<section class="picks"[\s\S]*?<\/section>/)[0], /公分|官網品名/);
 });
