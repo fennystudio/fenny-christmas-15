@@ -8,7 +8,7 @@
 - 16 支 Reels（15 款＋加碼款）的核對結果在 `tests/reels.json`。之後有新的重發版要換連結，改 `_work/make_page.py` 的 `TUTORIALS`，並同步 `tests/reels.json`。
 - 糖果千層聖誕樹、冰雪童話聖誕樹一律寫全名，測試會擋。
 - GA4 沿用芬妮那組，事件前綴 `xmas15_`（view、click_bNNN、seen_bNNN、coupon_copy），對照表在 `tracking.json`。只有正式網域 fennystudio.github.io 會送數據，本機預覽不送。QA 用 `?fenny_qa=1&qa_run=<8 位以內英數>`。
-- 上線後要補：實機收數驗收、`collection_started` 日期。
+- 2026-12-14 上線後以 QA 模式驗過：瀏覽、曝光、點擊都送出且 GA 端回 204；GA 後台報表尚未核對。
 
 重建：`python3 _work/make_page.py`（`_work/` 不進版控，含單檔預覽 `_work/preview.html`）。
 測試：`node --test tests/tracking.test.js`。
