@@ -1,6 +1,6 @@
 芬妮手作｜2026 聖誕抽獎最終章・15 款聖誕手作教學
 
-2026-12-14 本機預覽版，**尚未上線**：Sally 看過預覽說可以，才建 repo、開 GitHub Pages。
+2026-12-14 Sally 核准後上線：https://fennystudio.github.io/fenny-christmas-15/ （GitHub Pages，main 分支根目錄，push 就更新）。
 版型沿用 fenny-free-tutorials。每款三種按鈕：「▶ 看影片教學」連該款 IG Reels 一分鐘教學、「📖 看圖解教學」連既有教學頁（只有 6 款有）、「🛒 選購材料包」連官網。
 
 - 抽獎區只放重點，參加細則以貼文為準；12/16（三）21:00（台灣時間）後自動改成「已開獎」。
